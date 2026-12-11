@@ -1,0 +1,35 @@
+pre.has-lines {
+  display: flex;
+  background: #fffffe;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.line-nums {
+  color: #7c7c7c;
+  text-align: right;
+  padding-right: 14px;
+  user-select: none;
+  white-space: pre;
+}
+
+pre.has-lines code {
+  color: #000000;
+  background: transparent;
+  font-family: inherit;
+  white-space: pre;
+}
+
+.hljs-keyword, .hljs-literal { color: #4f76ac; }
+.hljs-comment                { color: #008000; }
+.hljs-string,
+.hljs-string .hljs-subst     { color: #d8009b; }
+.hljs-number                 { color: #098658; }
+.hljs-bracket                { color: #008080; }
+.hljs-title, .hljs-params,
+.hljs-built_in               { color: inherit; }
