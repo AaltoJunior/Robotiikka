@@ -1,35 +1,79 @@
-pre.has-lines {
-  display: flex;
-  background: #fffffe;
-  border: 1px solid #e3e3e3;
-  border-radius: 8px;
-  padding: 12px 16px;
+/*
+  SPIKE: highlight.js theme modelled on the SPIKE Python editor
+*/
+
+pre code.hljs {
+  display: block;
   overflow-x: auto;
-  font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace;
-  font-size: 16px;
-  line-height: 1.5;
+  padding: 1em;
 }
 
-.line-nums {
-  color: #7c7c7c;
-  text-align: right;
-  padding-right: 14px;
-  user-select: none;
-  white-space: pre;
+code.hljs {
+  padding: 3px 5px;
 }
 
-pre.has-lines code {
+.hljs {
+  background: #fffffe;
   color: #000000;
-  background: transparent;
-  font-family: inherit;
-  white-space: pre;
 }
 
-.hljs-keyword, .hljs-literal { color: #4f76ac; }
-.hljs-comment                { color: #008000; }
+/* Keywords: from, import, def, async, await, if, return ... */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-meta .hljs-keyword {
+  color: #4f76ac;
+}
+
+/* Comments */
+.hljs-comment,
+.hljs-quote {
+  color: #008000;
+}
+
+/* Strings, including f-string parts */
 .hljs-string,
-.hljs-string .hljs-subst     { color: #d8009b; }
-.hljs-number                 { color: #098658; }
-.hljs-bracket                { color: #008080; }
-.hljs-title, .hljs-params,
-.hljs-built_in               { color: inherit; }
+.hljs-string .hljs-subst,
+.hljs-regexp,
+.hljs-char.escape_ {
+  color: #d8009b;
+}
+
+/* Numbers */
+.hljs-number {
+  color: #098658;
+}
+
+/* Function and class names, parameters, built-ins: plain black */
+.hljs-title,
+.hljs-title.function_,
+.hljs-title.class_,
+.hljs-params,
+.hljs-built_in,
+.hljs-variable,
+.hljs-property,
+.hljs-attr,
+.hljs-name {
+  color: #000000;
+}
+
+/* Decorators (@something) */
+.hljs-meta {
+  color: #4f76ac;
+}
+
+/* Things highlight.js may mark but SPIKE shows plainly */
+.hljs-type,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-section,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-operator,
+.hljs-punctuation {
+  color: #000000;
+}
+
+.hljs-emphasis { font-style: italic; }
+.hljs-strong   { font-weight: bold; }
