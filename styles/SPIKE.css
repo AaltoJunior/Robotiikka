@@ -6,6 +6,10 @@ pre code.hljs {
   display: block;
   overflow-x: auto;
   padding: 1em;
+  font-family: Menlo, Monaco, "Courier New", monospace;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
 }
 
 code.hljs {
@@ -28,7 +32,7 @@ code.hljs {
 /* Comments */
 .hljs-comment,
 .hljs-quote {
-  color: #008000;
+  color: #00963e;
 }
 
 /* Strings, including f-string parts */
