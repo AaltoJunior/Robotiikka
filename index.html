@@ -141,36 +141,290 @@ Tervetuloa käyttämään Aalto-yliopisto Juniorin Robotiikka ohjeita! Tämä oh
 
 ### Äänet
 
+Ääniä voidaan tuottaa kahden laisia. Piippaukset jotka kuuluvat itse robotista ja muut äänet jotka kuuluvat tietokoneesta. Tietokoneesta kuuluvat äänet eivät toimi, jos tietokone ei ole yhdistettynä robottiin.
 
 
 
 &#39;&#39;1. Piippaus (kuuluu robotista)&#39;&#39;
 &lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;`
+from hub import sound
+import runloop
 
+async def main():
+    # Soitetaan piippaus robotista
+    await sound.beep(440, 500, 80) # 440 = Äänen taajuus (Hz), 500 = äänen kesto (ms), 80 = äänen voimakkuus (%)
+
+runloop.run(main())
 `&lt;/code&gt;&lt;/pre&gt;
 
 &#39;&#39;2. Muut äänet (kuuluvat tietokoneesta)&#39;&#39;
 &lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;`
+from app import sound
+import runloop
 
+async def main():
+    # Soitetaan ääni tietokoneelta
+    await sound.play(&quot;Dun Dun Dunnn&quot;, volume=80)
+
+runloop.run(main())
 `&lt;/code&gt;&lt;/pre&gt;
-</tw-passagedata><tw-passagedata pid="4" name="Haasteet: Värisensori" tags="Valmis" position="800,725" size="100,100">$logo
+
+&#39;&#39;Näitä ääniä on paljon:&#39;&#39; 
+Alert
+Applause 1
+Applause 2
+Applause 3
+Baa
+Bang 1
+Bang 2
+Basketball Bounce
+Big Boing
+Bird
+Bite
+Boat Horn 1
+Boat Horn 2
+Bonk
+Boom Cloud
+Boop Bing Bop
+Bowling Strike
+Burp 1
+Burp 2
+Burp 3
+Car Accelerate 1
+Car Accelerating 2
+Car Horn
+Car Idle
+Car Reverse
+Car Skid 1
+Car Skid 2
+Car Vroom
+Cat Angry
+Cat Happy
+Cat Hiss
+Cat Meow 1
+Cat Meow 2
+Cat Meow 3
+Cat Purring
+Cat Whining
+Chatter
+Chirp
+Clang
+Clock Ticking
+Clown Honk 1
+Clown Honk 2
+Clown Honk 3
+Coin
+Collect
+Connect
+Crank
+Crazy Laugh
+Croak
+Crowd Gasp
+Crunch
+Cuckoo
+Cymbal Crash
+Disconnect
+Dog Bark 1
+Dog Bark 2
+Dog Bark 3
+Dog Whining 1
+Dog Whining 2
+Doorbell 1
+Doorbell 2
+Doorbell 3
+Door Closing
+Door Creek 1
+Door Creek 2
+Door Handle
+Door Knock
+Door Slam 1
+Door Slam 2
+Drum Roll
+Dun Dun Dunnn
+Emotional Piano
+Fart 1
+Fart 2
+Fart 3
+Footsteps
+Gallop
+Glass Breaking
+Glug
+Goal Cheer
+Gong
+Growl
+Grunt
+Hammer Hit
+Head Shake
+High Whoosh
+Jump
+Jungle Frogs
+Laser 1
+Laser 2
+Laser 3
+Laughing Baby 1
+Laughing Baby 2
+Laughing Boy
+Laughing Crowd 1
+Laughing Crowd 2
+Laughing Girl
+Laughing Male
+Lose
+Low Boing
+Low Squeak
+Low Whoosh
+Magic Spell
+Male Jump 1
+Male Jump 2
+Moo
+Ocean Wave
+Oops
+Orchestra Tuning
+Party Blower
+Pew
+Ping Pong Hit
+Plane Flying By
+Plane Motor Running
+Plane Starting
+Pluck
+Police Siren 1
+Police Siren 2
+Police Siren 3
+Punch
+Rain
+Ricochet
+Rimshot
+Ring Tone
+Rip
+Robot 1
+Robot 2
+Robot 3
+Rocket Explosion Rumble
+Rooster
+Scrambling Feet
+Screech
+Seagulls
+Service Announcement
+Sewing Machine
+Ship Bell
+Siren Whistle
+Skid
+Slide Whistle 1
+Slide Whistle 2
+Sneaker Squeak
+Snoring
+Snort
+Space Ambience
+Space Flyby
+Space Noise
+Splash
+Sport Whistle 1
+Sport Whistle 2
+Squeaky Toy
+Squish Pop
+Suction Cup
+Tada
+Telephone Ring
+Telephone Ring 2
+Teleport
+Teleport 2
+Teleport 3
+Tennis Hit
+Thunder Storm
+Toilet Flush
+Toy Honk
+Toy Zing
+Traffic
+Train Breaks
+Train Horn 1
+Train Horn 2
+Train Horn 3
+Train On Tracks
+Train Signal 1
+Train Signal 2
+Train Start
+Train Whistle
+Triumph
+Tropical Birds
+Wand
+Water Drop
+Whistle Thump
+Whiz 1
+Whiz 2
+Window Breaks
+Win
+Wobble
+Wood Tap
+Zip</tw-passagedata><tw-passagedata pid="4" name="Haasteet: Värisensori" tags="Valmis" position="800,725" size="100,100">$logo
 
 ### Värisensori
 
-Värit tunnistava robotti.
+&#39;&#39;Värit tunnistava robotti.&#39;&#39;
 • Kun robotti ajaa punaisen paperin päälle, sen tulee pysähtyä. Kun robotti ajaa vihreän paperin päältä, se saa jatkaa matkaa.
-Viivaa seuraava robotti
+
+&lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;`
+from hub import port
+import motor_pair
+import color_sensor
+import color
+from hub import light_matrix
+import runloop
+
+
+async def main():
+    # Yhdistä portin A (vasen) ja portin B (oikea) moottorit moottoripariksi.
+    motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
+
+    detected_color = color_sensor.color(port.C)
+
+    while True:
+        if detected_color is color.RED: # Jos 
+            motor_pair.stop(motor_pair.PAIR_1) # Pysäytetään eteenpäin ajaminen
+            await runloop.sleep_ms(5000) # Odotetaan 5000ms, eli 5s
+            motor_pair.move(motor_pair.PAIR_1, 0, velocity=500) # Ajeteaan eteenpäin
+        elif detected_color is color.GREEN:
+            light_matrix.show_image(light_matrix.IMAGE_HAPPY)
+            await runloop.sleep_ms(2000) # Odotetaan 2000ms, eli 2s
+            light_matrix.clear()
+        else:
+            motor_pair.move(motor_pair.PAIR_1, 0, velocity=500) # Ajeteaan eteenpäin
+
+
+
+runloop.run(main())
+`&lt;/code&gt;&lt;/pre&gt;
+
+
+&#39;&#39;Viivaa seuraava robotti&#39;&#39;
 • Ohjelmoi robotti seuraamaan  mustaa viivaa.
 Keksi itse luovasti lisää haasteita etäisyysanturin avulla!
 
-
-
-
-
 &lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;`
+from hub import port
+import motor_pair
+import color_sensor
+import runloop
 
+
+async def main():
+    # Aseta liikemoottorit portteihin A (vasen) ja B (oikea)
+    motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
+
+    # Liikenopeus 100
+    nopeus = 100
+
+    # Ikuisesti
+    while True:
+        # Jos portin C väritunnistimen heijastus on alle 40 %
+        if color_sensor.reflection(port.C) &lt; 40:
+            motor_pair.move(motor_pair.PAIR_1, 35, velocity=nopeus)   # Ohjaus oikealle: 35
+        else:
+            motor_pair.move(motor_pair.PAIR_1, -35, velocity=nopeus)  # Ohjaus vasemmalle: -35
+
+        await runloop.sleep_ms(10)  # Lyhyt tauko silmukassa
+
+
+runloop.run(main())
 `&lt;/code&gt;&lt;/pre&gt;
-
 </tw-passagedata><tw-passagedata pid="5" name="Haasteet: Etäisyyssensori" tags="Valmis" position="800,600" size="100,100">$logo
 
 ### Etäisyyssensori
@@ -178,20 +432,38 @@ Keksi itse luovasti lisää haasteita etäisyysanturin avulla!
 Törmäyksiä väisteleviä robotti
 Ohjelmoi robotti pysähtymään ennen kuin se törmää edessä oleviin esineisiin.
 • Ohjelmoi robotti kääntymään, kun se on liian lähellä edessä olevaa esinettä.
-Keksi itse luovasti lisää haasteita etäisyysanturin avulla!
-
 
 
 
 &lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;`
+from hub import port
+import motor_pair
+import distance_sensor
+import runloop
 
+
+async def main():
+    # Yhdistä portin A (vasen) ja portin B (oikea) moottorit moottoripariksi.
+    motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
+
+    dist = distance_sensor.distance(port.C)
+
+    while True:
+        if dist &gt; 0 and dist &lt;= 150: # Jos etäisyys anturin palauttama luku on pienenmpi tai yhtäkuin 150mm eli 15cm, ja isompi kuin 0
+            motor_pair.stop(motor_pair.PAIR_1) # Pysäytetään eteenpäin ajaminen
+            await motor_pair.move_tank_for_degrees(motor_pair.PAIR_1, 240, 300, -300) # Käännytään 120 astetta
+        else:
+            motor_pair.move(motor_pair.PAIR_1, 0, velocity=500) # Ajeteaan eteenpäin
+
+
+
+runloop.run(main())
 `&lt;/code&gt;&lt;/pre&gt;
 
-</tw-passagedata><tw-passagedata pid="6" name="Perus: Liikkuminen" tags="Valmis" position="600,600" size="100,100">$logo
+
+Keksi itse luovasti lisää haasteita etäisyysanturin avulla!</tw-passagedata><tw-passagedata pid="6" name="Perus: Liikkuminen" tags="Valmis" position="600,600" size="100,100">$logo
 
 ### Liikkuminen
-
-
 
 
 &#39;&#39;1. Liikkuminen eteen&#39;&#39;
@@ -226,6 +498,7 @@ async def main():
 
 runloop.run(main())
 `&lt;/code&gt;&lt;/pre&gt;
+
 
 &#39;&#39;2. Liikkuminen taakse&#39;&#39;
 &lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;`
@@ -347,28 +620,30 @@ async def main():
     motor_pair.move(motor_pair.PAIR_1, 75, velocity=400)
 
 
-
-
 runloop.run(main())
 `&lt;/code&gt;&lt;/pre&gt;
 
 &#39;&#39;3. Kääntyminen moottorin ympäri (ns. tiukka käännös)&#39;&#39;
 &lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;`
 from hub import port
-import motor
+import motor_pair
 import runloop
 
 
 async def main():
-    # Pyöritä porteissa A ja B olevia kahta moottoria 360 astetta nopeudella 720 astetta sekunnissa.
-    # Moottorit pyörivät toistensa jälkeen. Huomaa await-komento.
-    await motor.run_for_degrees(port.A, 360, 720)
-    await motor.run_for_degrees(port.B, 360, 720)
+    # Yhdistä portin A (vasen) ja portin B (oikea) moottorit moottoripariksi.
+    motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
 
-    # Pyöritä porteissa A ja B olevia kahta moottoria 360 astetta nopeudella 720 astetta sekunnissa.
-    # Moottorit pyörivät yhtä aikaa.
-    motor.run_for_degrees(port.A, 360, 720)
-    motor.run_for_degrees(port.B, 360, 720)
+    # Pyöritä moottoreita yksi kerrallaan 360 astetta nopeudella 720 astetta sekunnissa.
+    # Toisen moottorin nopeus on 0, joten se pysyy paikallaan.
+    # Moottorit pyörivät toistensa jälkeen. Huomaa await-komento.
+    await motor_pair.move_tank_for_degrees(motor_pair.PAIR_1, 360, 720, 0)
+    await motor_pair.move_tank_for_degrees(motor_pair.PAIR_1, 360, 0, 720)
+
+    # Pyöritä molempia moottoreita yhtä aikaa 360 astetta nopeudella 720 astetta sekunnissa.
+    # Moottorit pyörivät eri suuntiin, joten robotti kääntyy paikallaan.
+    # Moottoriparilla riittää yksi komento.
+    await motor_pair.move_tank_for_degrees(motor_pair.PAIR_1, 360, 720, -720)
 
 runloop.run(main())
 `&lt;/code&gt;&lt;/pre&gt;
